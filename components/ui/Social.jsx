@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { FaGithub, FaLinkedinIn, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6"; // Importación corregida
 
 const socials = [
   { icon: <FaGithub />, path: "https://github.com/jefergv28" },
   {
     icon: <FaLinkedinIn />,
-    path: "https://www.linkedin.com/in/jeferson-galvis-4078a5202/",
+    path: "https://www.linkedin.com/in/jeferson-galvis-vega-4078a5202/",
   },
   { icon: <FaInstagram />, path: "https://www.instagram.com/jefergv28/" },
-  { icon: <FaXTwitter />, path: "https://x.com/Jefersongv28" },
 ];
 
 const Social = ({ containerStyles, iconStyles }) => {

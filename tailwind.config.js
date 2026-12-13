@@ -21,10 +21,11 @@ module.exports = {
     },
     extend: {
       colors: {
-        primary: "#2A282D",
+        primary: "#0A0F1C",
+        surface: "#111827",
         accent: {
-          DEFAULT: "#4A92FF",
-          hover: "#3F7CD9",
+          DEFAULT: "#2DD4BF",
+          hover: "#5EEAD4",
         },
       },
     }, // ← Se movió dentro de theme

@@ -1,37 +1,23 @@
-import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "@/components/portfolio/Movimiento";
 import "./globals.css";
-
-//componnetes
-import Header from "@/components/ui/Header";
-import PageTransition from "../components/ui/PageTansition";
-import StairTransition from "@/components/ui/StairTransition";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jetbrainsMono",
 });
 
 export const metadata = {
-  title: "Jeferson Portfolio",
-  description: "Frontend Developer",
-  icons: {
-    icon: "/myfavicon.ico", // ✅ Forma correcta
-  },
+  title: "Jeferson Galvis | Desarrollador Full Stack",
+  description: "Portafolio de Jeferson Galvis: aplicaciones web con Python, JavaScript y Java.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="es" className="scroll-smooth">
       <body className={jetbrainsMono.variable}>
-        <Header />
-        <StairTransition />
-        <PageTransition>{children}</PageTransition>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>
   );
