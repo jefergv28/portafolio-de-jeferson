@@ -6,6 +6,7 @@ import ScrollSuave from "@/components/portfolio/ScrollSuave";
 import Proyectos from "@/components/portfolio/Proyectos";
 import Tecnologias from "@/components/portfolio/Tecnologias";
 import Contacto from "@/components/portfolio/Contacto";
+import Asistente from "@/components/portfolio/Asistente";
 
 export default function Inicio() {
   return (
@@ -20,6 +21,7 @@ export default function Inicio() {
         <Tecnologias />
         <Contacto />
       </main>
+      <Asistente />
     </>
   );
 }
