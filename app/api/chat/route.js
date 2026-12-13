@@ -1,6 +1,7 @@
 import { instrucciones } from "@/lib/perfil";
 
 export const runtime = "nodejs";
+export const maxDuration = 60; // Vercel corta a los 10 s si no se indica
 
 const MODELOS = [process.env.MODELO || "gemini-3.8-flash", process.env.MODELO_RESPALDO || "gemini-3.5-flash-lite"];
 const MAX_MENSAJES = 8; // historial que se envía al modelo
@@ -27,6 +28,7 @@ async function preguntar(modelo, contents, clave) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
+    signal: AbortSignal.timeout(25000), // si tarda mucho, pasa al modelo de respaldo
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: instrucciones }] },
       contents,
